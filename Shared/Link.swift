@@ -34,6 +34,7 @@ final class Link {
     private var sent: UInt64 = 0
     private var received: UInt64 = 0
     private var closed = false
+    private var lastRecord = DispatchTime.now()
     var onReady: () -> Void = {}
     var onData: (Data) -> Void = { _ in }
     var onClose: () -> Void = {}
@@ -59,8 +60,18 @@ final class Link {
             }
         }
         socket.start(queue: .main)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 15) { [weak self] in
-            if self?.received == 0 { self?.close() }
+        lastRecord = .now()
+        checkActivity()
+    }
+    private func checkActivity() {
+        let deadline = lastRecord + .seconds(15)
+        DispatchQueue.main.asyncAfter(deadline: deadline) { [weak self] in
+            guard let self, !self.closed else { return }
+            if DispatchTime.now() >= self.lastRecord + .seconds(15) {
+                self.close()
+            } else {
+                self.checkActivity()
+            }
         }
     }
     private func derive(_ peer: Data) {
@@ -110,6 +121,7 @@ final class Link {
                 do {
                     let box = try ChaChaPoly.SealedBox(combined: bytes)
                     let data = try ChaChaPoly.open(box, using: rx, authenticating: self.number(self.received))
+                    self.lastRecord = .now()
                     self.received += 1
                     self.onData(data)
                     if !self.closed { self.next() }
