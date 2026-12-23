@@ -99,6 +99,81 @@ struct Pad: UIViewRepresentable {
     }
 }
 
+// Keep the scroll view alive between frames so the user's viewport stays put.
+struct DesktopPreview: UIViewRepresentable {
+    let image: UIImage
+
+    func makeUIView(context: Context) -> CanvasView { CanvasView(frame: .zero) }
+
+    func updateUIView(_ view: CanvasView, context: Context) {
+        view.display(image)
+    }
+
+    final class CanvasView: UIScrollView, UIScrollViewDelegate {
+        private let screen = UIImageView()
+        private var viewport = CGSize.zero
+        private var source = CGSize.zero
+
+        override init(frame: CGRect) {
+            super.init(frame: frame)
+            minimumZoomScale = 1
+            maximumZoomScale = 5
+            contentInsetAdjustmentBehavior = .never
+            backgroundColor = .black
+            delegate = self
+            screen.contentMode = .scaleAspectFit
+            addSubview(screen)
+            let tap = UITapGestureRecognizer(target: self, action: #selector(toggleZoom(_:)))
+            tap.numberOfTapsRequired = 2
+            addGestureRecognizer(tap)
+        }
+
+        required init?(coder: NSCoder) { fatalError("Use init()") }
+
+        func display(_ frame: UIImage) {
+            screen.image = frame
+            if source != frame.size {
+                source = frame.size
+                viewport = .zero
+                setNeedsLayout()
+            }
+        }
+
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            guard viewport != bounds.size, bounds.width > 0, bounds.height > 0,
+                  source.width > 0, source.height > 0 else { return }
+            viewport = bounds.size
+            setZoomScale(1, animated: false)
+            let scale = min(viewport.width / source.width, viewport.height / source.height)
+            screen.frame = CGRect(x: 0, y: 0, width: source.width * scale, height: source.height * scale)
+            contentSize = screen.frame.size
+            centerImage()
+            contentOffset = CGPoint(x: -contentInset.left, y: -contentInset.top)
+        }
+
+        private func centerImage() {
+            let x = max(0, (bounds.width - screen.frame.width) / 2)
+            let y = max(0, (bounds.height - screen.frame.height) / 2)
+            contentInset = UIEdgeInsets(top: y, left: x, bottom: y, right: x)
+        }
+
+        func viewForZooming(in scrollView: UIScrollView) -> UIView? { screen }
+        func scrollViewDidZoom(_ scrollView: UIScrollView) { centerImage() }
+
+        @objc private func toggleZoom(_ gesture: UITapGestureRecognizer) {
+            if zoomScale > 1 {
+                setZoomScale(1, animated: true)
+            } else {
+                let point = gesture.location(in: screen)
+                let size = CGSize(width: bounds.width / 3, height: bounds.height / 3)
+                zoom(to: CGRect(x: point.x - size.width / 2, y: point.y - size.height / 2,
+                                width: size.width, height: size.height), animated: true)
+            }
+        }
+    }
+}
+
 struct Remote: View {
     @StateObject private var viewer = Viewer()
     @State private var scanning = false
@@ -117,7 +192,7 @@ struct Remote: View {
                 if viewer.connected { Button("Disconnect", role: .destructive) { viewer.stop() } }
             }
             if let image = viewer.image {
-                Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: .infinity)
+                DesktopPreview(image: image).frame(maxWidth: .infinity, maxHeight: .infinity)
                 ZStack {
                     RoundedRectangle(cornerRadius: 18).fill(.white.opacity(0.09))
                     Text("Tap to click • Two fingers to scroll").font(.caption).foregroundStyle(.secondary)
