@@ -1,0 +1,231 @@
+// !$*UTF8*$!
+{
+archiveVersion = 1;
+classes = {
+};
+objectVersion = 56;
+objects = {
+000000000000000000000001 = {
+isa = PBXFileReference;
+lastKnownFileType = "sourcecode.swift";
+path = "Shared/Link.swift";
+sourceTree = "<group>";
+};
+000000000000000000000002 = {
+isa = PBXFileReference;
+lastKnownFileType = "sourcecode.swift";
+path = "Mac/Host.swift";
+sourceTree = "<group>";
+};
+000000000000000000000003 = {
+isa = PBXFileReference;
+lastKnownFileType = "sourcecode.swift";
+path = "Mobile/Viewer.swift";
+sourceTree = "<group>";
+};
+000000000000000000000004 = {
+isa = PBXFileReference;
+explicitFileType = "wrapper.application";
+path = "DeskHost.app";
+sourceTree = BUILT_PRODUCTS;
+};
+000000000000000000000005 = {
+isa = PBXBuildFile;
+fileRef = 000000000000000000000001;
+};
+000000000000000000000006 = {
+isa = PBXBuildFile;
+fileRef = 000000000000000000000002;
+};
+000000000000000000000007 = {
+isa = PBXSourcesBuildPhase;
+buildActionMask = 2147483647;
+files = (000000000000000000000005,000000000000000000000006,);
+runOnlyForDeploymentPostprocessing = 0;
+};
+000000000000000000000008 = {
+isa = XCBuildConfiguration;
+name = Debug;
+buildSettings = {
+PRODUCT_BUNDLE_IDENTIFIER = "in.saswat.desklink.deskhost";
+PRODUCT_NAME = DeskHost;
+GENERATE_INFOPLIST_FILE = YES;
+CODE_SIGN_STYLE = Automatic;
+MARKETING_VERSION = "0.1.0";
+CURRENT_PROJECT_VERSION = 1;
+INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to the paired device on your local network.";
+SDKROOT = macosx;
+MACOSX_DEPLOYMENT_TARGET = "14.0";
+ENABLE_APP_SANDBOX = NO;
+INFOPLIST_KEY_NSScreenCaptureUsageDescription = "Share your main screen with your paired device.";
+SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+};
+};
+000000000000000000000009 = {
+isa = XCBuildConfiguration;
+name = Release;
+buildSettings = {
+PRODUCT_BUNDLE_IDENTIFIER = "in.saswat.desklink.deskhost";
+PRODUCT_NAME = DeskHost;
+GENERATE_INFOPLIST_FILE = YES;
+CODE_SIGN_STYLE = Automatic;
+MARKETING_VERSION = "0.1.0";
+CURRENT_PROJECT_VERSION = 1;
+INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to the paired device on your local network.";
+SDKROOT = macosx;
+MACOSX_DEPLOYMENT_TARGET = "14.0";
+ENABLE_APP_SANDBOX = NO;
+INFOPLIST_KEY_NSScreenCaptureUsageDescription = "Share your main screen with your paired device.";
+SWIFT_OPTIMIZATION_LEVEL = "-O";
+};
+};
+00000000000000000000000A = {
+isa = XCConfigurationList;
+buildConfigurations = (000000000000000000000008,000000000000000000000009,);
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = Release;
+};
+00000000000000000000000B = {
+isa = PBXNativeTarget;
+name = DeskHost;
+productName = DeskHost;
+productReference = 000000000000000000000004;
+productType = "com.apple.product-type.application";
+buildConfigurationList = 00000000000000000000000A;
+buildPhases = (000000000000000000000007,);
+buildRules = ();
+dependencies = ();
+};
+00000000000000000000000C = {
+isa = PBXFileReference;
+explicitFileType = "wrapper.application";
+path = "DeskMobile.app";
+sourceTree = BUILT_PRODUCTS;
+};
+00000000000000000000000D = {
+isa = PBXBuildFile;
+fileRef = 000000000000000000000001;
+};
+00000000000000000000000E = {
+isa = PBXBuildFile;
+fileRef = 000000000000000000000003;
+};
+00000000000000000000000F = {
+isa = PBXSourcesBuildPhase;
+buildActionMask = 2147483647;
+files = (00000000000000000000000D,00000000000000000000000E,);
+runOnlyForDeploymentPostprocessing = 0;
+};
+000000000000000000000010 = {
+isa = XCBuildConfiguration;
+name = Debug;
+buildSettings = {
+PRODUCT_BUNDLE_IDENTIFIER = "in.saswat.desklink.deskmobile";
+PRODUCT_NAME = DeskMobile;
+GENERATE_INFOPLIST_FILE = YES;
+CODE_SIGN_STYLE = Automatic;
+MARKETING_VERSION = "0.1.0";
+CURRENT_PROJECT_VERSION = 1;
+INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to the paired device on your local network.";
+SDKROOT = iphoneos;
+IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+TARGETED_DEVICE_FAMILY = "1,2";
+SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+SUPPORTS_MACCATALYST = NO;
+INFOPLIST_KEY_NSCameraUsageDescription = "Scan the pairing code displayed on your Mac.";
+INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+};
+};
+000000000000000000000011 = {
+isa = XCBuildConfiguration;
+name = Release;
+buildSettings = {
+PRODUCT_BUNDLE_IDENTIFIER = "in.saswat.desklink.deskmobile";
+PRODUCT_NAME = DeskMobile;
+GENERATE_INFOPLIST_FILE = YES;
+CODE_SIGN_STYLE = Automatic;
+MARKETING_VERSION = "0.1.0";
+CURRENT_PROJECT_VERSION = 1;
+INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect to the paired device on your local network.";
+SDKROOT = iphoneos;
+IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+TARGETED_DEVICE_FAMILY = "1,2";
+SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+SUPPORTS_MACCATALYST = NO;
+INFOPLIST_KEY_NSCameraUsageDescription = "Scan the pairing code displayed on your Mac.";
+INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+SWIFT_OPTIMIZATION_LEVEL = "-O";
+};
+};
+000000000000000000000012 = {
+isa = XCConfigurationList;
+buildConfigurations = (000000000000000000000010,000000000000000000000011,);
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = Release;
+};
+000000000000000000000013 = {
+isa = PBXNativeTarget;
+name = DeskMobile;
+productName = DeskMobile;
+productReference = 00000000000000000000000C;
+productType = "com.apple.product-type.application";
+buildConfigurationList = 000000000000000000000012;
+buildPhases = (00000000000000000000000F,);
+buildRules = ();
+dependencies = ();
+};
+000000000000000000000014 = {
+isa = PBXGroup;
+name = Products;
+children = (000000000000000000000004,00000000000000000000000C,);
+sourceTree = "<group>";
+};
+000000000000000000000015 = {
+isa = PBXGroup;
+children = (000000000000000000000001,000000000000000000000002,000000000000000000000003,000000000000000000000014,);
+sourceTree = "<group>";
+};
+000000000000000000000016 = {
+isa = XCBuildConfiguration;
+name = Debug;
+buildSettings = {
+SWIFT_VERSION = "5.0";
+CLANG_ENABLE_MODULES = YES;
+CLANG_ENABLE_OBJC_ARC = YES;
+SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+};
+};
+000000000000000000000017 = {
+isa = XCBuildConfiguration;
+name = Release;
+buildSettings = {
+SWIFT_VERSION = "5.0";
+CLANG_ENABLE_MODULES = YES;
+CLANG_ENABLE_OBJC_ARC = YES;
+SWIFT_OPTIMIZATION_LEVEL = "-O";
+};
+};
+000000000000000000000018 = {
+isa = XCConfigurationList;
+buildConfigurations = (000000000000000000000016,000000000000000000000017,);
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = Release;
+};
+000000000000000000000019 = {
+isa = PBXProject;
+buildConfigurationList = 000000000000000000000018;
+compatibilityVersion = "Xcode 14.0";
+developmentRegion = en;
+knownRegions = (en,Base,);
+mainGroup = 000000000000000000000015;
+productRefGroup = 000000000000000000000014;
+projectDirPath = "";
+projectRoot = "";
+targets = (00000000000000000000000B,000000000000000000000013,);
+};
+};
+rootObject = 000000000000000000000019;
+}
